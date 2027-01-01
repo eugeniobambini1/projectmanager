@@ -87,9 +87,13 @@ il superato nello storico.
 {
   "autoMemoryDirectory": "C:/…/<progetto>/memoria",
   "hooks": {
-    "SessionStart": [{ "hooks": [{ "type": "command",
-      "command": "node \"C:/…/<progetto>/scripts/check-memoria.mjs\" --hook",
-      "timeout": 30, "statusMessage": "Controllo la memoria di progetto" }] }],
+    "SessionStart": [
+      { "hooks": [{ "type": "command",
+        "command": "node \"C:/…/<progetto>/scripts/check-memoria.mjs\" --hook",
+        "timeout": 30, "statusMessage": "Controllo la memoria di progetto" }] },
+      { "hooks": [{ "type": "command",
+        "command": "node \"C:/…/<progetto>/scripts/giro-skill.mjs\" --hook", "timeout": 30 }] }
+    ],
     "PreCompact": [{ "hooks": [{ "type": "command",
       "command": "node \"C:/…/<progetto>/scripts/check-memoria.mjs\" --hook-precompact", "timeout": 30 }] }],
     "PostToolUse": [{ "matcher": "Write|Edit", "hooks": [{ "type": "command",
@@ -118,11 +122,20 @@ dimensione dell'indice. Non sa se un'informazione è ancora vera: per questo le 
 - `morti`: nomi di strumenti, servizi o percorsi abbandonati (un servizio dismesso, una cartella vecchia). Se compaiono in
   memoria o in un `CLAUDE.md` senza una parola che li dichiari superati («superato», «non più», «morto», «prima»…), è un ⛔;
 - `percorsi`: le cartelle i cui percorsi citati tra backtick devono esistere;
-- `indiceRighe`, `indiceKB`: le soglie dell'indice.
+- `indiceRighe`, `indiceKB`: le soglie dell'indice;
+- `skillGiorni`: ogni quanti giorni il promemoria ricorda il giro sulle skill (14 se manca).
 
 Lo script è del progetto: quando nasce un controllo nuovo (un bucket che il codice usa, una tabella senza protezione, un
 colore scritto a mano), si aggiunge lì o in uno script accanto, e si aggancia agli hook o al build. Ogni controllo nuovo nasce
 da un errore vero: scrivi nel commento quale.
+
+## Il promemoria delle skill (`scripts/giro-skill.mjs`)
+
+Agganciato all'avvio, accanto al controllo della memoria. Legge la data «Ultimo giro» in `memoria/skill-del-progetto.md`: se
+ha più di `skillGiorni` giorni, o il giro non c'è mai stato, mette in contesto il promemoria; altrimenti tace. È uno script a
+parte, e non un pezzo del controllo della memoria, perché si possa aggiungere a ogni progetto senza toccare un controllo che
+nel frattempo è cresciuto. Lo mette `impianta.mjs --skill`, che la skill lancia ogni volta che parte. Come si fa il giro:
+`skill.md`.
 
 ## .gitignore
 
