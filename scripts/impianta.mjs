@@ -99,6 +99,9 @@ Parte da solo all'avvio della sessione, dopo ogni scrittura in \`memoria/\` e pr
 ## Come si pubblica
 ${SEGNA}
 
+## Skill da usare
+${SEGNA}: una riga per skill, col momento in cui si richiama (scelte con l'utente).
+
 ## Comandi
 ${SEGNA}
 `,
@@ -153,6 +156,16 @@ for (const [rel, testo] of Object.entries(FILE)) {
   } else if (verifica) manca(rel);
   else { fs.writeFileSync(p(rel), testo); fatto(rel); }
 }
+
+/* le skill: la sezione del CLAUDE.md che dice quali richiamare, e quelle del progetto */
+if (fs.existsSync(p("CLAUDE.md")) && !/^##\s+Skill/m.test(fs.readFileSync(p("CLAUDE.md"), "utf8")))
+  guarda("CLAUDE.md: manca la sezione «## Skill da usare» (quali skill richiamare qui e quando)");
+const cartellaSkill = p(".claude", "skills");
+const skillProgetto = fs.existsSync(cartellaSkill)
+  ? fs.readdirSync(cartellaSkill, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(cartellaSkill, e.name, "SKILL.md"))).map((e) => e.name)
+  : [];
+if (skillProgetto.length) cera(`skill del progetto: ${skillProgetto.join(", ")}`);
 
 /* il controllo della memoria: la copia del progetto non si tocca, può essere cresciuta */
 const sorgente = path.join(SKILL, "scripts", "check-memoria.mjs");

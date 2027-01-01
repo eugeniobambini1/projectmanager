@@ -23,7 +23,7 @@ quello che può stare in radice è in `scripts/controlli.json` (`radice`): il co
 ## CLAUDE.md
 
 Si carica da solo a ogni sessione: deve dire in poche righe cos'è il progetto, le regole che servono prima ancora di leggere
-la memoria, le cartelle, i controlli e come si pubblica. Il dettaglio sta in memoria, non qui: un `CLAUDE.md` lungo invecchia
+la memoria, le cartelle, i controlli, come si pubblica e le skill da usare (`skill.md`). Il dettaglio sta in memoria, non qui: un `CLAUDE.md` lungo invecchia
 e nessuno se ne accorge (è successo davvero: due `CLAUDE.md` descrivevano ancora uno stack abbandonato da un mese e mezzo).
 
 Lo script lo crea con i punti «da compilare»; `--verifica` dice quanti ne restano. Se il progetto ha più app, ognuna può avere

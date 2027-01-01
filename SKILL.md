@@ -1,6 +1,6 @@
 ---
 name: projectmanager
-description: "Porta un progetto dall'inizio alla fine: impianto della cartella (CLAUDE.md, memoria di progetto con indice e controlli automatici agganciati agli hook, cartelle ordinate con scambio/archivio/segreti fuori da git), regole fisse decise con l'utente, documento di stile e agente di stile che governa tutto ciò che si produce, revisore indipendente, skill e sottoagenti del progetto, ciclo di lavoro quotidiano (decisione subito in memoria, prove da guardare, verifica, commit in locale, pubblica l'utente) e chiusura. Usala quando l'utente vuole iniziare, impostare, riordinare o «fare il punto» su un progetto («nuovo progetto», «impostiamo la cartella», «voglio lavorare con metodo», «metti ordine nel progetto», «manca la memoria», «serve un agente per lo stile»), e quando una sessione parte in una cartella di progetto che non ha memoria/ o CLAUDE.md. Non serve per un compito singolo dentro un progetto già impostato."
+description: "Porta un progetto dall'inizio alla fine: impianto della cartella (CLAUDE.md, memoria di progetto con indice e controlli automatici agganciati agli hook, cartelle ordinate con scambio/archivio/segreti fuori da git), regole fisse decise con l'utente, documento di stile e agente di stile che governa tutto ciò che si produce, revisore indipendente, skill adatte al progetto (quelle già disponibili da richiamare e quelle nuove da proporre) e sottoagenti, ciclo di lavoro quotidiano (decisione subito in memoria, prove da guardare, verifica, commit in locale, pubblica l'utente) e chiusura. Usala quando l'utente vuole iniziare, impostare, riordinare o «fare il punto» su un progetto («nuovo progetto», «impostiamo la cartella», «voglio lavorare con metodo», «metti ordine nel progetto», «manca la memoria», «serve un agente per lo stile», «che skill mi servono per questo progetto»), e quando una sessione parte in una cartella di progetto che non ha memoria/ o CLAUDE.md. Non serve per un compito singolo dentro un progetto già impostato."
 ---
 
 # Projectmanager: il metodo di progetto
@@ -66,6 +66,9 @@ Poi compila `CLAUDE.md` e `memoria/progetto.md` con le risposte, e lancia `node 
 hook partono alla **prossima** sessione aperta nella cartella: dillo all'utente. All'avvio lo script scrive l'esito in
 contesto; se non compare, la sessione è partita da un'altra cartella o i settings non sono stati letti.
 
+Con `progetto.md` compilato sai cosa si produce e con quali strumenti: proponi le skill da richiamare (§5) e scrivi quelle
+scelte nella sezione «Skill da usare» del `CLAUDE.md`.
+
 Modelli, cartelle e trappole di Windows: `references/impianto.md`.
 
 ## 3. La memoria: come si tiene
@@ -110,14 +113,19 @@ Pochi, scritti per il progetto, in italiano, con `model: inherit` e solo gli str
 - **`stile-<progetto>`**: §4.
 - **Specialisti** (legale, commerciale, …) quando lo stesso tipo di lavoro torna, non prima. ⚠️ Gli agenti generici presi da
   raccolte pubbliche non conoscono le regole del progetto: in un progetto vero ne sono stati provati sette e tolti tutti.
-- **Skill**: nascono sempre da `skill-creator`, quando una procedura si ripete. Per i lavori lunghi con la strada poco chiara
-  c'è la mappa: `references/mappa.md`.
+- **Skill**: prima quelle che la sessione ha già, poi quelle del progetto. Dalle caratteristiche scritte in
+  `memoria/progetto.md` proponi le skill disponibili da richiamare, solo con nomi che vedi nell'elenco della sessione; quelle
+  scelte vanno nel `CLAUDE.md`, sezione «Skill da usare», con il momento in cui si richiamano. Una skill nuova del progetto si
+  propone quando una procedura si è ripetuta, e nasce solo col via dell'utente, sempre da `skill-creator`. Come scegliere,
+  proporre e scrivere: `references/skill.md`. Per i lavori lunghi con la strada poco chiara c'è la mappa:
+  `references/mappa.md`.
 - Una regola che cambia si aggiorna anche negli agenti e nei `CLAUDE.md` che la ripetono: quando scrivi una regola, annota
   dove è ripetuta.
 
 ## 6. Il ciclo di lavoro
 
-1. **Inizio**: l'indice è già in contesto; leggi `lavori-aperti.md` e le memorie del tema. Cerca prima di chiedere.
+1. **Inizio**: l'indice è già in contesto; leggi `lavori-aperti.md` e le memorie del tema. Cerca prima di chiedere. Se il
+   lavoro tocca una skill di «Skill da usare» del `CLAUDE.md`, richiamala.
 2. **Ogni decisione dell'utente va in memoria subito**, non a fine lavoro.
 3. **Le scelte che si vedono si decidono su una prova**: bozza in `scambio/<tema>/`, anche con due o tre varianti affiancate.
    Lo scratchpad è solo per gli scarti: quello che l'utente approva va in `scambio/` e in memoria nello stesso momento.
@@ -127,7 +135,9 @@ Pochi, scritti per il progetto, in italiano, con `model: inherit` e solo gli str
    riferimento (e si corregge finché si vedono differenze), poi la revisione degli agenti prima di dire «fatto».
 6. **Si committa in locale**, codice e memoria separati. Push, pubblicazione e migrazioni li decide l'utente, se non ha
    detto altro.
-7. **Prima di chiudere o di compattare**: `lavori-aperti.md` aggiornata, decisioni scritte.
+7. **Una procedura che torna** (gli stessi passi per la seconda o terza volta): proponi di farne una skill del progetto
+   (§5), non crearla da solo.
+8. **Prima di chiudere o di compattare**: `lavori-aperti.md` aggiornata, decisioni scritte.
 
 ## 7. Fare il punto
 
@@ -137,6 +147,8 @@ Quando l'utente lo chiede, o quando la memoria è cresciuta molto:
 - `lavori-aperti.md`: voci chiuse tolte, quelle ferme da settimane richieste all'utente;
 - radice in ordine, `scambio/` senza le versioni superate;
 - agenti e `CLAUDE.md` allineati alle regole in vigore;
+- skill: quelle di «Skill da usare» ci sono ancora e servono, e le procedure ripetute hanno avuto la loro proposta
+  (`references/skill.md` §3);
 - `impianta.mjs --verifica` per l'impianto.
 All'utente: cosa è a posto, cosa hai sistemato, cosa aspetta lui.
 
@@ -150,6 +162,6 @@ le prove superate in `archivio/` o tolte; ultimo commit. La memoria resta: se il
 
 - Non apri né copi niente da altri progetti.
 - Non scrivi regole che l'utente non ha detto, e non ti scrivi permessi da solo («questa sessione può…»).
-- Non crei agenti, skill o cartelle «per completezza».
+- Non crei agenti, skill o cartelle «per completezza», e non nomini skill che non vedi nell'elenco della sessione.
 - Non pubblichi, non fai push e non lanci migrazioni senza il via dell'utente.
 - Non dici «fatto» su quello che non hai provato.
